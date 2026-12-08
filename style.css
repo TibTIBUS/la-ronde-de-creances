@@ -81,3 +81,31 @@ dialog{border:1px solid #738379;background:#1c3135;color:var(--white);width:min(
 @media(max-width:335px){
  .is-playing .mast .brand>div:nth-child(2){display:none}
 }
+
+/* The floating stick is an overlay: it never takes space from the maze. */
+.cabinet[data-touch-mode]{position:relative}
+.joystick-ring{
+ position:absolute;z-index:3;left:var(--stick-x,0);top:var(--stick-y,0);
+ width:90px;height:90px;transform:translate(-50%,-50%);pointer-events:none;
+ border-radius:50%;border:2px solid #ffdfa3b3;background:#15272d68;box-shadow:0 2px 15px #101c20a0
+}
+.joystick-ring span{
+ position:absolute;left:50%;top:50%;width:35px;height:35px;
+ transform:translate(calc(-50% + var(--thumb-x,0px)),calc(-50% + var(--thumb-y,0px)));
+ border:2px solid #fff2ce;border-radius:50%;background:#e8bc73de;box-shadow:0 3px 8px #101c2070
+}
+.touch-picker{display:flex;justify-content:center;gap:4px}
+.touch-picker .quiet{min-height:44px;padding-inline:14px;font-size:.81rem}
+.touch-picker button[aria-pressed=true]{color:#192c2c;background:var(--gold);border-color:#ffe2ab}
+.joystick-hint{margin:0;color:var(--muted);font-size:.77rem;line-height:1.23;text-align:center;padding:0 3px}
+@media (pointer:coarse),(max-width:720px),(orientation:landscape) and (max-width:1100px) and (max-height:520px){
+ .is-playing .cabinet[data-touch-mode=joystick]{touch-action:none}
+ .is-playing .controls{flex-direction:column;justify-content:center;gap:4px}
+ /* Shrink the mode tabs in cross mode, not the physical direction targets. */
+ .is-playing [data-touch-mode=pad] .touch-picker .quiet{min-height:40px}
+}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:720px){
+ .is-playing [data-touch-mode=pad] .controls{flex-direction:row-reverse;gap:12px}
+ .is-playing [data-touch-mode=pad] .touch-picker{flex-direction:column}
+ .is-playing [data-touch-mode=pad] .touch-picker .quiet{min-height:44px}
+}

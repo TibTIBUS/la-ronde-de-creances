@@ -173,7 +173,8 @@ function hud(){
  if(s.score>best){best=s.score;storage.set('best',best)}
 }
 function setDirection(i){g.input(i)}
-const mobile=RondeMobile.mobile({controls,
+const mobile=RondeMobile.mobile({controls,surface:controls.parentElement,
+ getMode:()=>storage.get('touch_mode','joystick'),saveMode:mode=>storage.set('touch_mode',mode),
  canInput:()=>playing&&!menu&&['ready','play'].includes(g.s.status),
  input:setDirection});
 function setMenu(which,focus=false){
@@ -228,9 +229,9 @@ document.addEventListener('keydown',e=>{
  if((e.key==='Escape'||e.key.toLowerCase()==='p')&&playing&&menu!=='end'){e.preventDefault();if(!e.repeat)pause()}
 });
 let swipe=null;
-canvas.addEventListener('pointerdown',e=>{if(menu||!playing||(!e.isPrimary&&e.pointerType!=='mouse'))return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId)});
+canvas.addEventListener('pointerdown',e=>{if(mobile.joystickActive||menu||!playing||(!e.isPrimary&&e.pointerType!=='mouse'))return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId)});
 function steer(e){
- if(!swipe||swipe.id!==e.pointerId||menu)return;
+ if(!swipe||swipe.id!==e.pointerId||menu||mobile.joystickActive)return;
  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
  if(Math.max(Math.abs(dx),Math.abs(dy))>=13){const d=Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3);setDirection(d);swipe.x=e.clientX;swipe.y=e.clientY}
 }
